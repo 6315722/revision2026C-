@@ -41,13 +41,15 @@ namespace MentorMatch.Views
         private void btnAfficherMentors_Click(object sender, RoutedEventArgs e)
         {
             // TODO: Naviguer vers la page d'affichage des mentors
-            throw new NotImplementedException();
+            Frame.Navigate(typeof(AssignerMentorPage));
+            
         }
 
         private void btnGererDemandes_Click(object sender, RoutedEventArgs e)
         {
             // TODO: Naviguer vers la page de gestion des demandes
-            throw new NotImplementedException();
+            Frame.Navigate(typeof(GestionDemandesPage));
+            
         }
     }
 }
