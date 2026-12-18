@@ -171,14 +171,70 @@ namespace MentorMatch.Data
                 // ========================================
 
                 // TODO: Une demande terminée sans mentor
+                new DemandeMentorat
+                {
+                    Titre = "Besoin d'aide pour la sécurité client-serveur",
+                    Description = "Je n'ai pas réussi à sécuriser mon application web. Besoin d'aide pour comprendre les concepts.",
+                    NumeroEtudiant = "2234568",
+                    Domaine = DomaineCompetence.SecuriteClientServeur,
+                    DateFin = dateAujourdhui.AddDays(-5),
+                    EtudiantMentorId = null
+                },
                 // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+                new DemandeMentorat
+                {
+                    Titre = "Révision des bases de données",
+                    Description = "J'ai besoin d'aide pour comprendre les relations entre les tables et les clés étrangères.",
+                    NumeroEtudiant = "2234570",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(-3),
+                    EtudiantMentorId = mentors.FirstOrDefault(m => m.Nom == "Gagnon" && m.Prenom == "Marc")?.Id
+                },
 
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
                 // ========================================
 
                 // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
+                   new DemandeMentorat
+                   {
+                          Titre = "Aide pour le projet final en programmation",
+                          Description = "Je suis bloqué sur une fonctionnalité de mon projet et j'ai besoin de conseils pour avancer.",
+                          NumeroEtudiant = "2234571",
+                          Domaine = DomaineCompetence.AppWindows,
+                          DateFin = dateAujourdhui.AddDays(7),
+                          EtudiantMentorId = mentors.FirstOrDefault(m => m.Nom == "Tremblay" && m.Prenom == "Sophie")?.Id
+                   },
+                   new DemandeMentorat
+                     {
+                              Titre = "Révision des concepts de programmation",
+                              Description = "J'ai besoin d'aide pour réviser les concepts de programmation avant mon examen.",
+                              NumeroEtudiant = "2234572",
+                              Domaine = DomaineCompetence.AppWindows,
+                              DateFin = dateAujourdhui.AddDays(7),
+                              EtudiantMentorId = mentors.FirstOrDefault(m => m.Nom == "Tremblay" && m.Prenom == "Sophie")?.Id
+                     },
+                   
                 // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
+
+                     new DemandeMentorat
+                     {
+                          Titre = "Aide pour la sécurité client-serveur",
+                          Description = "Je n'arrive pas à sécuriser mon application web. Besoin d'aide pour comprendre les concepts.",
+                          NumeroEtudiant = "2234573",
+                          Domaine = DomaineCompetence.SecuriteClientServeur,
+                          DateFin = dateAujourdhui,
+                          EtudiantMentorId = mentors.FirstOrDefault(m => m.Nom == "Lavoie" && m.Prenom == "Emilie")?.Id
+                     },
+                     new DemandeMentorat
+                     {
+                          Titre = "Révision des bases de données",
+                          Description = "J'ai besoin d'aide pour comprendre les relations entre les tables et les clés étrangères.",
+                          NumeroEtudiant = "2234574",
+                          Domaine = DomaineCompetence.BasesDeDonnees,
+                          DateFin = dateAujourdhui.AddDays(5),
+                          EtudiantMentorId = mentors.FirstOrDefault(m => m.Nom == "Gagnon" && m.Prenom == "Marc")?.Id
+                     }
 
 
             };
