@@ -2,7 +2,9 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace MentorMatch.ViewModels
 {
@@ -16,6 +18,32 @@ namespace MentorMatch.ViewModels
         }
 
         public int Id => _demande.Id;
+        public List<string> ErreursTitre { get; private set; } = new();
+        public List<string> ErreursDescription { get; private set; } = new();
+        public List<string> ErreursNumeroEtudiant { get; private set; } = new();
+
+        public bool ValiderTout()
+        {
+            var resultats = new List<ValidationResult>();
+            bool valide = Validator.TryValidateObject(this, new ValidationContext(this), resultats, true);
+
+            ErreursTitre = Messages(resultats, nameof(Titre));
+            ErreursDescription = Messages(resultats, nameof(Description));
+            ErreursNumeroEtudiant = Messages(resultats, nameof(NumeroEtudiant));
+
+            RaisePropertyChanged(nameof(ErreursTitre));
+            RaisePropertyChanged(nameof(ErreursDescription));
+            RaisePropertyChanged(nameof(ErreursNumeroEtudiant));
+
+            return valide;
+        }
+
+        private static List<string> Messages(List<ValidationResult> resultats, string propriete) =>
+            resultats
+                .Where(r => r.MemberNames.Contains(propriete))
+                .Select(r => r.ErrorMessage ?? "")
+                .ToList();
+        
 
         [Required(ErrorMessage = "Le titre est obligatoire.")]
         [StringLength(100, MinimumLength = 5,

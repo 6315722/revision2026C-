@@ -1,4 +1,5 @@
 ﻿using MentorMatch.Data;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.UI.Xaml;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -42,6 +43,7 @@ namespace MentorMatch
             // using --> Libère automatiquement les ressources quand la variable sort du scope (fin de méthode/bloc).
             //      Sans using : fermer manuellement après l'utilisation du contexte : context.Dispose();
             using MentorMatchDbContext context = new MentorMatchDbContext();
+            context.Database.Migrate();
 
             DataSeeder seeder = new DataSeeder(context);
             seeder.Seed();

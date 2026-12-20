@@ -34,6 +34,8 @@ namespace MentorMatch.Data.Data
         public void AjouterDemande(DemandeMentorat demande)
         {
             // TODO: Compléter
+            _context.DemandesMentorat.Add(demande);
+            _context.SaveChanges();
         }
 
         /// <summary>
@@ -44,6 +46,20 @@ namespace MentorMatch.Data.Data
         {
             // TODO: Compléter
             //  - Une demande assignée à un mentor ne peut pas être modifiée.
+            DemandeMentorat? demandeExistante = _context.DemandesMentorat.Find(demande.Id);
+
+            // La demande n'existe pas ou est assignée à un mentor : on ne fait rien
+            if (demandeExistante == null || demandeExistante.EtudiantMentorId != null)
+            {
+                return;
+            }
+
+            demandeExistante.Domaine = demande.Domaine;
+            demandeExistante.Description = demande.Description;
+            demandeExistante.Titre = demande.Titre;
+            demandeExistante.DateFin = demande.DateFin;
+            _context.SaveChanges();
+
         }
 
         public void SupprimerDemande(int id)

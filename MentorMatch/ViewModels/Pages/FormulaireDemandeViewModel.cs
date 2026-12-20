@@ -63,29 +63,45 @@ namespace MentorMatch.ViewModels.Pages
         {
             // TODO: Valider les données du formulaire
 
+            // Validation : si invalide, les messages s'affichent et on arrête
+            //if (!DemandeEdit.ValiderTout())
+            //{
+            //    return false;
+            //}
+            if (!DemandeEdit.ValiderTout())
+                return false;
 
             if (DemandeEdit.Id == 0)
             {
                 // TODO: Ajout d'une nouvelle demande
-                new DemandeMentorat
+                var nouvelleDemande = new DemandeMentorat
                 {
                     Titre = DemandeEdit.Titre,
                     Description = DemandeEdit.Description,
                     Domaine = DemandeEdit.Domaine,
+                    DateFin = DemandeEdit.DateFin,
+                    NumeroEtudiant = DemandeEdit.NumeroEtudiant,
                     EtudiantMentorId = DemandeEdit.EtudiantMentorId,
                 };
+
+                _demandeDataProvider.AjouterDemande(nouvelleDemande);
             }
             else
             {
                 // TODO: Modification d'une demande existante
-                var demandeExistante = _demandeDataProvider.GetDemandeParId(DemandeEdit.Id);
-                if (demandeExistante != null)
+                // Modification d'une demande existante
+                var demandeModifiee = new DemandeMentorat
                 {
-                    demandeExistante.Titre = DemandeEdit.Titre;
-                    demandeExistante.Description = DemandeEdit.Description;
-                    demandeExistante.Domaine = DemandeEdit.Domaine;
-                    demandeExistante.EtudiantMentorId = DemandeEdit.EtudiantMentorId;
-                }
+                    Id = DemandeEdit.Id,
+                    NumeroEtudiant = DemandeEdit.NumeroEtudiant,
+                    Titre = DemandeEdit.Titre,
+                    Description = DemandeEdit.Description,
+                    Domaine = DemandeEdit.Domaine,
+                    DateFin = DemandeEdit.DateFin,
+                };
+
+                _demandeDataProvider.ModifierDemande(demandeModifiee);
+
             }
 
             return true;
