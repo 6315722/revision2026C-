@@ -86,7 +86,12 @@ namespace MentorMatch.Data.Data
 
         public void RetirerMentor(int demandeId)
         {
-            // TODO: Compléter
+            DemandeMentorat? demande = _context.DemandesMentorat.Find(demandeId);
+            if (demande != null)
+            {
+                demande.EtudiantMentorId = null;
+                _context.SaveChanges();
+            }
         }
 
         public int GetNombreDemandesEnCours()

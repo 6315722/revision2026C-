@@ -88,6 +88,7 @@ namespace MentorMatch.ViewModels.Pages
             }
 
             _demandeDataProvider.SupprimerDemande(DemandeSelectionnee.Id);
+           
             ChargerDonnees();
         }
 
