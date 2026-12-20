@@ -63,13 +63,29 @@ namespace MentorMatch.ViewModels.Pages
         {
             // TODO: Valider les données du formulaire
 
+
             if (DemandeEdit.Id == 0)
             {
                 // TODO: Ajout d'une nouvelle demande
+                new DemandeMentorat
+                {
+                    Titre = DemandeEdit.Titre,
+                    Description = DemandeEdit.Description,
+                    Domaine = DemandeEdit.Domaine,
+                    EtudiantMentorId = DemandeEdit.EtudiantMentorId,
+                };
             }
             else
             {
                 // TODO: Modification d'une demande existante
+                var demandeExistante = _demandeDataProvider.GetDemandeParId(DemandeEdit.Id);
+                if (demandeExistante != null)
+                {
+                    demandeExistante.Titre = DemandeEdit.Titre;
+                    demandeExistante.Description = DemandeEdit.Description;
+                    demandeExistante.Domaine = DemandeEdit.Domaine;
+                    demandeExistante.EtudiantMentorId = DemandeEdit.EtudiantMentorId;
+                }
             }
 
             return true;

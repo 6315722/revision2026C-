@@ -2,6 +2,7 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace MentorMatch.ViewModels
 {
@@ -16,6 +17,9 @@ namespace MentorMatch.ViewModels
 
         public int Id => _demande.Id;
 
+        [Required(ErrorMessage = "Le titre est obligatoire.")]
+        [StringLength(100, MinimumLength = 5,
+        ErrorMessage = "Le titre doit contenir entre 5 et 100 caractères.")]
         public string Titre
         {
             get => _demande.Titre;
@@ -29,6 +33,9 @@ namespace MentorMatch.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "La description est obligatoire.")]
+        [StringLength(500, MinimumLength = 10,
+        ErrorMessage = "La description doit contenir entre 10 et 500 caractères.")]
         public string Description
         {
             get => _demande.Description;
@@ -41,7 +48,9 @@ namespace MentorMatch.ViewModels
                 }
             }
         }
-
+        [Required(ErrorMessage = "Le numéro d'étudiant est obligatoire.")]
+        [RegularExpression(@"^\d{7}$",
+        ErrorMessage = "Le numéro d'étudiant doit contenir exactement 7 chiffres.")]
         public string NumeroEtudiant
         {
             get => _demande.NumeroEtudiant;
