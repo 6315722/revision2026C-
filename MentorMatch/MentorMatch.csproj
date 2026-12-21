@@ -13,6 +13,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="Views\AffichageMentorsPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />
@@ -40,6 +43,11 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MentorMatch.Data\MentorMatch.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="Views\AffichageMentorsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
   <!--

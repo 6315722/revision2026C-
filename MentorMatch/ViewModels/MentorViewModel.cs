@@ -101,16 +101,24 @@ namespace MentorMatch.ViewModels
 
         // TODO: Créer la propriété calculée Courriel (format : prenom.nom@cegepoutaouais.qc.ca)
 
+        public string Courriel =>
+    $"{_mentor.Prenom}.{_mentor.Nom}@cegepoutaouais.qc.ca".ToLower();
+
         public string StatutDisponibilite
         {
             get
             {
-                // TODO: Selon NombreDemandesActives
-                //  0 => Afficher Disponible (0/2)
-                //  1 => Afficher Disponible (1/2)
-                //  2 ou plus => Afficher Complet (2/2)
-                return "";
+                int actives = NombreDemandesActives;
+
+                if (actives >= 2)
+                {
+                    return "Complet (2/2)";
+                }
+
+                return $"Disponible ({actives}/2)";
             }
         }
+
+       
     }
 }

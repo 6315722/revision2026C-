@@ -3,47 +3,32 @@ using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MentorMatch.ViewModels
 {
-    public class DemandeViewModel : BaseViewModel
+    public class DemandeViewModel : ValidableViewModel
     {
         private readonly DemandeMentorat _demande;
 
         public DemandeViewModel(DemandeMentorat demande)
         {
             _demande = demande;
+
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Description), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(NumeroEtudiant), new ObservableCollection<ValidationResult>());
+
+            Validate(Titre, nameof(Titre));
+            Validate(Description, nameof(Description));
+            Validate(NumeroEtudiant, nameof(NumeroEtudiant));
         }
 
         public int Id => _demande.Id;
-        public List<string> ErreursTitre { get; private set; } = new();
-        public List<string> ErreursDescription { get; private set; } = new();
-        public List<string> ErreursNumeroEtudiant { get; private set; } = new();
 
-        public bool ValiderTout()
-        {
-            var resultats = new List<ValidationResult>();
-            bool valide = Validator.TryValidateObject(this, new ValidationContext(this), resultats, true);
-
-            ErreursTitre = Messages(resultats, nameof(Titre));
-            ErreursDescription = Messages(resultats, nameof(Description));
-            ErreursNumeroEtudiant = Messages(resultats, nameof(NumeroEtudiant));
-
-            RaisePropertyChanged(nameof(ErreursTitre));
-            RaisePropertyChanged(nameof(ErreursDescription));
-            RaisePropertyChanged(nameof(ErreursNumeroEtudiant));
-
-            return valide;
-        }
-
-        private static List<string> Messages(List<ValidationResult> resultats, string propriete) =>
-            resultats
-                .Where(r => r.MemberNames.Contains(propriete))
-                .Select(r => r.ErrorMessage ?? "")
-                .ToList();
-        
 
         [Required(ErrorMessage = "Le titre est obligatoire.")]
         [StringLength(100, MinimumLength = 5,
@@ -53,7 +38,7 @@ namespace MentorMatch.ViewModels
             get => _demande.Titre;
             set
             {
-                if (_demande.Titre != value)
+                if (_demande.Titre != value && Validate(value))
                 {
                     _demande.Titre = value;
                     RaisePropertyChanged();
@@ -69,7 +54,7 @@ namespace MentorMatch.ViewModels
             get => _demande.Description;
             set
             {
-                if (_demande.Description != value)
+                if (_demande.Description != value && Validate(value))
                 {
                     _demande.Description = value;
                     RaisePropertyChanged();
@@ -84,7 +69,7 @@ namespace MentorMatch.ViewModels
             get => _demande.NumeroEtudiant;
             set
             {
-                if (_demande.NumeroEtudiant != value)
+                if (_demande.NumeroEtudiant != value && Validate(value))
                 {
                     _demande.NumeroEtudiant = value;
                     RaisePropertyChanged();

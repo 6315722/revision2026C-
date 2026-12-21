@@ -20,13 +20,14 @@ namespace MentorMatch.Data.Data
         {
             return _context.EtudiantsMentors
                 .Include(m => m.Demandes)
+                .OrderBy(m => m.Prenom)
                 .ToList();
         }
 
         public int GetNombreTotalMentors()
         {
             // TODO: Retirer return 0 et compléter (voir l'interface pour la description de la méthode)
-            return 0;
+            return _context.EtudiantsMentors.Count();
         }
 
         public List<EtudiantMentor> GetMentorsDisponiblesPourDomaine(DomaineCompetence domaine)
@@ -34,7 +35,12 @@ namespace MentorMatch.Data.Data
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
             // TODO: Retirer return new List<EtudiantMentor>(); et compléter selon la description de la méthode (voir l'interface)
-            return new List<EtudiantMentor>();
+
+            return _context.EtudiantsMentors
+                .Include(m => m.Demandes)
+                .Where(m => m.CompetencePrincipale == domaine)
+                .Where(m => m.Demandes.Count(d => d.DateFin >= aujourdhui) < MaxDemandesActives)
+                .ToList();
         }
     }
 }

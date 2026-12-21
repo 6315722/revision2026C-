@@ -63,13 +63,8 @@ namespace MentorMatch.ViewModels.Pages
         {
             // TODO: Valider les données du formulaire
 
-            // Validation : si invalide, les messages s'affichent et on arrête
-            //if (!DemandeEdit.ValiderTout())
-            //{
-            //    return false;
-            //}
-            if (!DemandeEdit.ValiderTout())
-                return false;
+            
+            
 
             if (DemandeEdit.Id == 0)
             {

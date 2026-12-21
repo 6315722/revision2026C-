@@ -1,6 +1,7 @@
 ﻿using MentorMatch.Data.Data;
 using MentorMatch.Data.Models;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
+using SQLitePCL;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -59,6 +60,7 @@ namespace MentorMatch.ViewModels.Pages
                     _nombreDemandesEnAttente = value;
                     RaisePropertyChanged();
                 }
+                
             }
         }
 
